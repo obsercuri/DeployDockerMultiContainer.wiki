@@ -53,5 +53,18 @@ Create an app Service plan this is the virtual instance which your app service w
 > NOTE: This will take some time. If you choose the SKU S1 it will be faster, but generates cost. The Free Tier (F1) is free but shared CPU for only
 ```bash
 az appservice plan create --name <app-service plan name> --resource-group $resourceGrp --sku F1 --is-linux
+```
 
+Deploys an webapplicaiton app with multi container
+>may take up to 10min
+```bash
+az webapp create --resource-group <resource-group-name> --plan <app service plan name> --name <app service name> --multicontainer-config-type compose --multicontainer-config-file DockerCompose.yml
+```
+
+Configure local Storage for persistent data
+```bash
+az webapp config appsettings set --resource-group <resource-group-name> --name <app service plan name> --settings WEBSITES_ENABLE_APP_SERVICE_STORAGE=TRUE
+```
+
+> NOTE: The creation of the app service is probably fast, but until you may access the service it could take quite a long time.
 
