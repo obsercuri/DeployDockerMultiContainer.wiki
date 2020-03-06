@@ -25,7 +25,7 @@ services:
       - vs-mysql
 ```
 
-If you are using CloudShell you need to create a file first
+Now you need to create a docker-compose file. 
 ```bash
 mkdir tutorial
 cd tutorial
@@ -33,8 +33,25 @@ touch DockerCompose.yml
 vim DockerCompose.yml
 ```
 
+If you are using Cloud Shell you can start right away. Should you want to deploy from a diffrent machine log into Azure.
 
+```bash
+az login
+```
 
+Choose your subscription (if you only have one, this step is not necessary)
+```bash
+az account set --subscription <subscription name>
+```
 
+Create a Resource Group to structure your resource deployments
+```bash
+az group create --name <name of resource group> --location "West Europe"
+```
+
+Create an app Service plan this is the virtual instance which your app service will be running in
+> NOTE: This will take some time. If you choose the SKU S1 it will be faster, but generates cost. The Free Tier (F1) is free but shared CPU for only
+```bash
+az appservice plan create --name <app-service plan name> --resource-group $resourceGrp --sku F1 --is-linux
 
 
