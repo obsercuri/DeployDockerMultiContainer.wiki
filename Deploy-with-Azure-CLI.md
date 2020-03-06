@@ -20,7 +20,6 @@ services:
     image: hftm/vs-payara-example
     ports:
       - 80:8080
-      - 443:4848 
     depends_on:
       - vs-mysql
 ```
