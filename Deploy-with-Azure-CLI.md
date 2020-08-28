@@ -6,22 +6,30 @@ First of all create a File with your Docker Compose File.
 version: '3.3'
 
 services:
-  vs-mysql:
-    image: mysql:5.7.28
-    volumes:
-      - ${WEBAPP_STORAGE_HOME}/vs-mysql-db:/var/lib/mysql
-    environment:
-      MYSQL_ROOT_PASSWORD: vs4tw
-      MYSQL_DATABASE: vs1
-      MYSQL_USER: dbuser
-      MYSQL_PASSWORD: dbuser
+   db:
+     image: mysql:5.7
+     volumes:
+       - db_data:/var/lib/mysql
+     restart: always
+     environment:
+       MYSQL_ROOT_PASSWORD: somewordpress
+       MYSQL_DATABASE: wordpress
+       MYSQL_USER: wordpress
+       MYSQL_PASSWORD: wordpress
 
-  vs-payara:
-    image: hftm/vs-payara-example
-    ports:
-      - 80:8080
-    depends_on:
-      - vs-mysql
+   wordpress:
+     depends_on:
+       - db
+     image: wordpress:latest
+     ports:
+       - "8000:80"
+     restart: always
+     environment:
+       WORDPRESS_DB_HOST: db:3306
+       WORDPRESS_DB_USER: wordpress
+       WORDPRESS_DB_PASSWORD: wordpress
+volumes:
+    db_data:
 ```
 
 Now you need to create a docker-compose file. 
